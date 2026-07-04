@@ -1,0 +1,11 @@
+{
+  "name": "session-triage",
+  "description": "Scans every local Claude Code session across all your projects, finds the ones idle long enough to count as abandoned, extracts what each was waiting on, and reports a single triage panel. Zero dependencies; no network calls.",
+  "version": "0.1.0",
+  "author": {
+    "name": "eltonylfgi-blip"
+  },
+  "homepage": "https://github.com/eltonylfgi-blip/claude-session-triage",
+  "license": "MIT",
+  "keywords": ["session", "triage", "productivity", "hooks", "dashboard"]
+}

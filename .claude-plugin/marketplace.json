@@ -1,0 +1,14 @@
+{
+  "name": "cc-session-triage",
+  "owner": {
+    "name": "eltonylfgi-blip"
+  },
+  "plugins": [
+    {
+      "name": "session-triage",
+      "source": ".",
+      "description": "Finds every Claude Code session idle across all your projects, extracts what each was waiting on, and reports one triage panel. Zero deps; no network.",
+      "version": "0.1.0"
+    }
+  ]
+}
