@@ -8,7 +8,7 @@ that have gone idle long enough to count as abandoned, extracts what each was wa
 gives you one panel: **what's actually still open, ranked by what needs you.**
 
 ```
-$ npx claude-session-triage
+$ npx github:eltonylfgi-blip/claude-session-triage
 
 session-triage: 6 idle session(s) triaged (2 with a pending decision), 3 still active, 1 routine group.
 Written to SESSION_TRIAGE.md
@@ -60,20 +60,23 @@ As a Claude Code plugin:
 
 Then inside Claude Code: `/session-triage:panel` — or ask "what's pending across my chats".
 
-From the terminal, no install needed:
+From the terminal, no install needed (not on the npm registry yet, but `npx` can run straight from
+GitHub):
 
 ```bash
-npx claude-session-triage
+npx github:eltonylfgi-blip/claude-session-triage
 ```
 
 Options:
 
 ```bash
-npx claude-session-triage --quiet-hours 1     # lower the idle threshold (default 4h)
-npx claude-session-triage --recent-days 30    # widen the look-back window (default 10d)
-npx claude-session-triage --projects-dir /path/to/.claude/projects
-npx claude-session-triage --json              # machine-readable output instead of markdown
+npx github:eltonylfgi-blip/claude-session-triage -- --quiet-hours 1     # lower the idle threshold (default 4h)
+npx github:eltonylfgi-blip/claude-session-triage -- --recent-days 30    # widen the look-back window (default 10d)
+npx github:eltonylfgi-blip/claude-session-triage -- --projects-dir /path/to/.claude/projects
+npx github:eltonylfgi-blip/claude-session-triage -- --json             # machine-readable output instead of markdown
 ```
+
+Or clone it and run directly: `git clone` + `node bin/cli.mjs [options]`.
 
 ## The optional `📍` convention
 
