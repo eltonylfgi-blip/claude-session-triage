@@ -1,5 +1,7 @@
 # 🧺 claude-session-triage
 
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-5A45FF) ![Zero dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen) ![No network calls](https://img.shields.io/badge/network%20calls-none-brightgreen) ![Tests: 10/10](https://img.shields.io/badge/tests-10%2F10-brightgreen)
+
 **You have 15 Claude Code chats open across different projects. Three of them are waiting on you
 to answer something. Which three?**
 
@@ -13,6 +15,26 @@ $ npx github:eltonylfgi-blip/claude-session-triage
 session-triage: 6 idle session(s) triaged (2 with a pending decision), 3 still active, 1 routine group.
 Written to SESSION_TRIAGE.md
 ```
+
+### What the panel looks like
+
+```markdown
+# 🧺 Claude Code Session Triage
+> Generated 2026-07-06 21:40 UTC · idle threshold: 4h · look-back window: 10d · this machine only
+
+## ✋ Pending decisions (2)
+- **auth-flow refactor** → Should I use Google or GitHub for OAuth?  _(idle 26h ago)_
+- **pricing page** → Ship the €9 tier now, or wait for annual billing?  _(idle 3d ago)_
+
+## 🔥 Active now (< 4h idle) — not triaged yet
+- data-pipeline fixes _(my-app, 1h ago)_
+
+## 🤖 Routines / scheduled tasks — auto-managed, never triaged
+## 🧺 Idle sessions (≥ 4h idle) — safe to consider these dropped/parked
+…
+```
+
+*(Synthetic example; your panel is built from your own sessions and never leaves your machine.)*
 
 ## Why this and not "session memory"?
 
@@ -55,6 +77,7 @@ those tools leave.
 As a Claude Code plugin:
 
 ```
+/plugin marketplace add eltonylfgi-blip/claude-session-triage
 /plugin install session-triage@cc-session-triage
 ```
 
