@@ -1,5 +1,6 @@
 {
   "name": "cc-session-triage",
+  "description": "Session hygiene tools for Claude Code - starting with session-triage, a panel of every abandoned session and what each was waiting on.",
   "owner": {
     "name": "eltonylfgi-blip"
   },
