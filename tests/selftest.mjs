@@ -13,20 +13,24 @@ function hoursAgo(h) {
   return new Date(Date.now() - h * 3_600_000).toISOString();
 }
 
-function jsonl(name, records, idleHours) {
+function jsonl(name, records, activityHours, mtimeHours = activityHours) {
   const p = path.join(proj, name);
-  const lines = records.map((r) => JSON.stringify(r)).join('\n') + '\n';
+  const activityTimestamp = hoursAgo(activityHours);
+  const lines = records
+    .map((r) => (r.type === 'user' || r.type === 'assistant' ? { ...r, timestamp: activityTimestamp } : r))
+    .map((r) => JSON.stringify(r))
+    .join('\n') + '\n';
   fs.writeFileSync(p, lines, 'utf8');
-  const t = (Date.now() - idleHours * 3_600_000) / 1000;
+  const t = (Date.now() - mtimeHours * 3_600_000) / 1000;
   fs.utimesSync(p, t, t);
   return p;
 }
 
 function userMsg(text, cwd) {
-  return { type: 'user', message: { role: 'user', content: [{ type: 'text', text }] }, cwd, timestamp: hoursAgo(0) };
+  return { type: 'user', message: { role: 'user', content: [{ type: 'text', text }] }, cwd };
 }
 function asstMsg(text) {
-  return { type: 'assistant', message: { role: 'assistant', content: [{ type: 'text', text }] }, timestamp: hoursAgo(0) };
+  return { type: 'assistant', message: { role: 'assistant', content: [{ type: 'text', text }] } };
 }
 
 const wall = 'Long turn with lots of unrelated technical detail. '.repeat(20);
@@ -70,8 +74,23 @@ jsonl(
   8
 );
 
+// 8) transcript activity is old but Claude touched the file recently with untimestamped UI state.
+// Recency must come from the newest valid internal timestamp, not filesystem mtime.
+jsonl(
+  'ggg-fake-recent-mtime.jsonl',
+  [
+    userMsg('track this abandoned session', 'C:\\fake\\proj-g'),
+    asstMsg(wall + 'This session is genuinely idle even though its file was touched recently.'),
+    { type: 'last-prompt', leafUuid: 'state-only-write-without-timestamp' },
+  ],
+  8,
+  0.1
+);
+
 let failures = [];
+let checks = 0;
 function check(name, cond) {
+  checks += 1;
   console.log(`  [${cond ? 'PASS' : 'FAIL'}] ${name}`);
   if (!cond) failures.push(name);
 }
@@ -79,20 +98,21 @@ function check(name, cond) {
 const result = scan({ projectsDir, quietHours: 4, recentDays: 10, decisionMaxHours: 72 });
 const panel = renderPanel(result);
 
-check('idle picks up exactly the 4 real idle+valid sessions (marker, no-marker, routine-excluded, quoted-excluded)', result.idle.length === 3);
+check('idle picks up exactly the 4 real idle+valid sessions', result.idle.length === 4);
 check('marker session extracted via "marker" and its decision hint detected', result.idle.some((e) => e.stateType === 'marker' && /oauth provider/i.test(e.decision)));
 check('no-marker session still triaged via tail fallback (zero setup works)', result.idle.some((e) => e.stateType === 'tail' && /nothing else pending/i.test(e.state)));
 check('active (not yet idle) session excluded from idle list', !result.idle.some((e) => e.title && e.title.includes('logo ideas')));
 check('active session shows up in the active list instead', result.active.some((a) => /logo ideas/i.test(a.title)));
-check('subagent transcript ignored entirely', !result.idle.some((e) => /should not appear/i.test(e.state)) && result.idle.length + result.active.length === 4);
+check('subagent transcript ignored entirely', !result.idle.some((e) => /should not appear/i.test(e.state)) && result.idle.length + result.active.length === 5);
 check('routine session grouped separately, not triaged as idle', result.routines.has('\u{1F916} routine: nightly-build') && !result.idle.some((e) => /should not count/i.test(e.state)));
 check('too-old session dropped by the look-back window', !result.idle.some((e) => /stale/.test(e.state)));
 check('quoted/fenced marker example not treated as real state', result.idle.some((e) => e.stateType === 'tail' && /Hope that helps/.test(e.state)));
+const fakeRecent = result.idle.find((e) => e.sessionId === 'ggg-fake-recent-mtime');
+check('untimestamped state write cannot make an 8h-idle session look active', fakeRecent && fakeRecent.hours >= 7.9 && fakeRecent.hours < 8.2);
 check('panel renders all four sections', ['Pending decisions', 'Active now', 'Routines / scheduled', 'Idle sessions'].every((s) => panel.includes(s)));
 check('panel surfaces the OAuth decision under Pending decisions', panel.split('## \u{1F525}')[0].includes('OAuth'));
 
 fs.rmSync(base, { recursive: true, force: true });
 
-const total = 10;
-console.log(`=== ${failures.length === 0 ? 'ALL GREEN' : 'FAILURES: ' + failures.join(', ')} (${total - failures.length}/${total}) ===`);
+console.log(`=== ${failures.length === 0 ? 'ALL GREEN' : 'FAILURES: ' + failures.join(', ')} (${checks - failures.length}/${checks}) ===`);
 process.exit(failures.length === 0 ? 0 : 1);

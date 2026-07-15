@@ -1,6 +1,6 @@
 # 🧺 claude-session-triage
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-5A45FF) ![Zero dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen) ![No network calls](https://img.shields.io/badge/network%20calls-none-brightgreen) ![Tests: 10/10](https://img.shields.io/badge/tests-10%2F10-brightgreen)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg) ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-5A45FF) ![Zero dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen) ![No network calls](https://img.shields.io/badge/network%20calls-none-brightgreen) ![Tests: 12/12](https://img.shields.io/badge/tests-12%2F12-brightgreen)
 
 **You have 15 Claude Code chats open across different projects. Three of them are waiting on you
 to answer something. Which three?**
@@ -65,6 +65,8 @@ those tools leave.
      never treated as "pending" — this is detected from Claude Code's own `<scheduled-task>`
      session marker, not a guess.
    - Subagent transcripts (`agent-*.jsonl`) are ignored entirely — they're not top-level chats.
+   - Recency comes from the newest valid timestamp inside the transcript, not filesystem modification
+     time, so untimestamped Claude state writes cannot make an abandoned session look active again.
 3. For every idle session, extracts **what it was waiting on**:
    - If the session ends a turn with a `📍` line (a tiny, optional convention — see below), that's
      used directly.
@@ -131,9 +133,10 @@ as the session's current state.
 npm test
 ```
 
-10/10 checks, synthetic fixtures covering: marker extraction, zero-setup tail fallback, active vs.
-idle classification, subagent-transcript exclusion, scheduled-task/routine exclusion, stale-session
-drop-off, and quoted/fenced markers correctly ignored as non-real state.
+12/12 checks, synthetic fixtures covering: marker extraction, zero-setup tail fallback, active vs.
+idle classification, transcript-timestamp recency despite a fresh file modification time,
+subagent-transcript exclusion, scheduled-task/routine exclusion, stale-session drop-off, and
+quoted/fenced markers correctly ignored as non-real state.
 
 ## Part of a small suite
 
