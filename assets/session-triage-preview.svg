@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">claude-session-triage terminal preview</title>
+  <desc id="desc">A terminal report that puts pending decisions first, then active sessions, routines, and idle sessions.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#0b1020"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="680" fill="#f3f4f6"/>
+  <rect x="54" y="46" width="1092" height="588" rx="18" fill="url(#bg)" filter="url(#shadow)"/>
+  <rect x="54" y="46" width="1092" height="54" rx="18" fill="#1f2937"/>
+  <rect x="54" y="82" width="1092" height="18" fill="#1f2937"/>
+  <circle cx="86" cy="73" r="7" fill="#fb7185"/>
+  <circle cx="110" cy="73" r="7" fill="#fbbf24"/>
+  <circle cx="134" cy="73" r="7" fill="#34d399"/>
+  <text x="600" y="79" fill="#9ca3af" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15">claude-session-triage</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18">
+    <text x="86" y="137" fill="#94a3b8">$</text>
+    <text x="110" y="137" fill="#e5e7eb">npx github:eltonylfgi-blip/claude-session-triage</text>
+    <text x="86" y="176" fill="#f8fafc" font-size="23" font-weight="700">Claude Code Session Triage</text>
+    <text x="86" y="207" fill="#94a3b8" font-size="15">Generated now · idle threshold: 4h · this machine only</text>
+
+    <rect x="78" y="231" width="1044" height="132" rx="12" fill="#2b1f28" stroke="#fb7185" stroke-opacity="0.55"/>
+    <text x="98" y="263" fill="#fda4af" font-size="19" font-weight="700">PENDING DECISIONS (2)</text>
+    <text x="98" y="297" fill="#f8fafc">auth-flow refactor</text>
+    <text x="334" y="297" fill="#cbd5e1">Should I use Google or GitHub for OAuth?</text>
+    <text x="98" y="330" fill="#f8fafc">pricing page</text>
+    <text x="262" y="330" fill="#cbd5e1">Ship the EUR 9 tier now, or wait for annual billing?</text>
+
+    <rect x="78" y="381" width="1044" height="72" rx="12" fill="#172554" stroke="#60a5fa" stroke-opacity="0.45"/>
+    <text x="98" y="411" fill="#93c5fd" font-size="18" font-weight="700">ACTIVE NOW</text>
+    <text x="98" y="438" fill="#dbeafe">data-pipeline fixes</text>
+    <text x="316" y="438" fill="#94a3b8">my-app · 1h ago · not triaged yet</text>
+
+    <rect x="78" y="471" width="1044" height="72" rx="12" fill="#13251e" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="98" y="501" fill="#6ee7b7" font-size="18" font-weight="700">ROUTINES</text>
+    <text x="98" y="528" fill="#d1fae5">3 scheduled tasks grouped separately · never treated as pending</text>
+
+    <text x="86" y="580" fill="#a78bfa" font-size="18" font-weight="700">IDLE SESSIONS (4)</text>
+    <text x="86" y="610" fill="#94a3b8">Safe to review as dropped or parked; open decisions stay above.</text>
+  </g>
+</svg>

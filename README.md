@@ -9,6 +9,10 @@ to answer something. Which three?**
 that have gone idle long enough to count as abandoned, extracts what each was waiting on, and
 gives you one panel: **what's actually still open, ranked by what needs you.**
 
+![claude-session-triage puts pending decisions first, followed by active work, routines, and idle sessions](assets/session-triage-preview.svg)
+
+*Pending decisions rise to the top; active work and scheduled routines stay out of the way.*
+
 ```
 $ npx github:eltonylfgi-blip/claude-session-triage
 
